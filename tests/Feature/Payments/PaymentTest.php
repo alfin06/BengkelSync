@@ -181,6 +181,26 @@ describe('corrections', function () {
 });
 
 describe('HTTP', function () {
+    it('keeps a note typed with the payment, on the invoice page and the kwitansi', function () {
+        $shop = provisionTenant();
+        [$invoice] = unpaidInvoice($shop);
+        $frontDesk = userWithRole($shop, RoleName::FrontDesk);
+        $pay = fn (string $note) => $this->actingAs($frontDesk)->post(route('invoices.payments.store', $invoice), [
+            'paid_on' => jakartaToday(),
+            'note' => $note,
+            'lines' => [['payment_method_id' => cashMethod($shop)->id, 'amount' => 200_000]],
+        ]);
+
+        $pay(str_repeat('x', 256))->assertSessionHasErrors('note');
+        $pay('  Dibayar oleh istri  ')->assertSessionHasNoErrors();
+
+        $this->actingAs($frontDesk)->get(route('invoices.show', $invoice))
+            ->assertInertia(fn (Assert $page) => $page->where('receipts.0.note', 'Dibayar oleh istri'));
+        $receipt = inTenant($shop->tenant, $shop->branch, fn () => PaymentReceipt::query()->sole());
+        $this->actingAs($frontDesk)->get(route('receipts.print', $receipt))
+            ->assertInertia(fn (Assert $page) => $page->where('receipt.note', 'Dibayar oleh istri'));
+    });
+
     it('lets Front Desk take a split payment; Finance alone may cancel', function () {
         $shop = provisionTenant();
         [$invoice] = unpaidInvoice($shop);

@@ -183,6 +183,7 @@ function voidInvoice(reason: string | null): void {
                             <span class="flex-1">
                                 <span class="font-medium">{{ formatDate(receipt.paid_on) }} · {{ receipt.number }}</span>
                                 <span v-if="receipt.received_by" class="block text-xs text-muted-foreground">{{ receipt.received_by }}</span>
+                                <span v-if="receipt.note" class="block text-xs text-muted-foreground">{{ $t('payments.note') }}: {{ receipt.note }}</span>
                             </span>
                             <span :class="cn('font-semibold tabular-nums', receipt.fully_voided && 'text-muted-foreground line-through')">{{ receipt.amount_label }}</span>
                             <a :href="route('receipts.print', receipt.id)" target="_blank" rel="noopener" :class="buttonVariants({ variant: 'ghost', size: 'sm' })">

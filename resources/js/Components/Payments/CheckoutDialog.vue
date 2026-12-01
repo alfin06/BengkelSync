@@ -168,6 +168,11 @@ const error = (index: number, field: string): string | undefined => errors.value
                             <Input id="paid_on" v-model="form.paid_on" type="date" :max="today" :invalid="invalid" :aria-describedby="describedBy" />
                         </template>
                     </FormField>
+                    <FormField id="pay-note" :label="$t('payments.note')" :error="form.errors.note">
+                        <template #default="{ invalid, describedBy }">
+                            <Input id="pay-note" v-model="form.note" maxlength="255" autocomplete="off" :placeholder="$t('payments.note_placeholder')" :invalid="invalid" :aria-describedby="describedBy" />
+                        </template>
+                    </FormField>
                     <FormField v-if="remaining > 0" id="pay-due-date" :label="$t('payments.due_date')" :hint="$t('payments.due_date_hint')" :error="form.errors.due_date" required>
                         <template #default="{ invalid, describedBy }">
                             <Input id="pay-due-date" v-model="form.due_date" type="date" :min="form.paid_on" :invalid="invalid" :aria-describedby="describedBy" />

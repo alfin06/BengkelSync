@@ -122,6 +122,7 @@ class InvoiceController extends Controller
                 'paid_on' => $receipt->paid_on->toDateString(),
                 'amount_label' => Money::format($receipt->activeAmount()),
                 'received_by' => $receipt->receiver?->name,
+                'note' => $receipt->note,
                 'fully_voided' => $receipt->isFullyVoided(),
                 'lines' => $receipt->payments->map(fn (Payment $payment) => [
                     'id' => $payment->id,

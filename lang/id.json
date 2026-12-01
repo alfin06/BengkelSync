@@ -629,6 +629,8 @@
     "payments.method_unavailable": "Metode pembayaran tidak ditemukan atau tidak aktif.",
     "payments.no_lines": "Isi minimal satu pembayaran.",
     "payments.none": "Belum ada pembayaran.",
+    "payments.note": "Catatan",
+    "payments.note_placeholder": "Mis. dibayar oleh istri",
     "payments.overpayment": "Jumlah melebihi sisa tagihan (:outstanding). Kelebihan uang tunai dicatat sebagai kembalian.",
     "payments.owed": "Sisa tagihan :amount",
     "payments.owed_label": "Sisa tagihan",

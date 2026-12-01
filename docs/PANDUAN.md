@@ -84,7 +84,8 @@ Di halaman SPK:
 4. Pembayaran kartu kredit bisa dikenai **Biaya kartu** di atas tagihan (diatur di pengaturan metode pembayaran).
 5. Metode tertentu (mis. transfer) wajib diisi **No. referensi**.
 6. Bila pelanggan belum melunasi, isi **Jatuh tempo sisa**, yaitu kapan sisanya akan dibayar. Sisa ini masuk ke **Piutang pelanggan**.
-7. Tekan **Simpan pembayaran**, lalu **Cetak kwitansi** bila diminta.
+7. Bila perlu, isi **Catatan** di samping **Tanggal bayar** (mis. "dibayar oleh istri"). Catatan tercetak di kwitansi dan terlihat di halaman invoice.
+8. Tekan **Simpan pembayaran**, lalu **Cetak kwitansi** bila diminta.
 
 Saat pelanggan kembali melunasi, buka invoice-nya (atau lewat **Piutang pelanggan**) dan tekan **Bayar** lagi. Metodenya boleh berbeda dari pembayaran pertama. Setelah lunas, SPK otomatis **Ditutup**.
 

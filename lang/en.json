@@ -629,6 +629,8 @@
     "payments.method_unavailable": "Payment method not found or inactive.",
     "payments.no_lines": "Enter at least one payment.",
     "payments.none": "No payments yet.",
+    "payments.note": "Note",
+    "payments.note_placeholder": "E.g. paid by his wife",
     "payments.overpayment": "The amount is more than what is owed (:outstanding). Extra cash is recorded as change.",
     "payments.owed": "Outstanding :amount",
     "payments.owed_label": "Outstanding",

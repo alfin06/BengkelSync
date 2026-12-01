@@ -130,6 +130,8 @@ export interface Receipt {
     /** Still counted: cancelled lines excluded */
     amount_label: string;
     received_by: string | null;
+    /** Typed with the payment, e.g. who paid */
+    note: string | null;
     fully_voided: boolean;
     lines: ReceiptLine[];
 }
