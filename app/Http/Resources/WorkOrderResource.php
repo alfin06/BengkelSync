@@ -37,6 +37,7 @@ class WorkOrderResource extends JsonResource
             'complaint' => $this->complaint,
             'diagnosis' => $this->diagnosis,
             'odometer_in' => $this->odometer_in,
+            'fuel_level' => $this->fuel_level,
             'estimated_completion' => BranchTime::toInput($this->estimated_completion),
             'estimated_completion_label' => BranchTime::label($this->estimated_completion),
             'started_at_label' => BranchTime::label($this->started_at),

@@ -84,7 +84,7 @@ class WorkOrderService
     /**
      * Check in a known vehicle.
      *
-     * @param  array{complaint: string, odometer_in?: int|null, estimated_completion?: string|null, notes?: string|null}  $data
+     * @param  array{complaint: string, odometer_in?: int|null, fuel_level?: int|null, estimated_completion?: string|null, notes?: string|null}  $data
      * @param  list<string>  $tasks
      * @param  list<int>  $mechanicIds
      */
@@ -96,6 +96,7 @@ class WorkOrderService
             $workOrder = new WorkOrder([
                 'complaint' => trim($data['complaint']),
                 'odometer_in' => $data['odometer_in'] ?? null,
+                'fuel_level' => $data['fuel_level'] ?? null,
                 'estimated_completion' => $data['estimated_completion'] ?? null,
                 'notes' => $this->nullIfBlank($data['notes'] ?? null),
             ]);
@@ -127,7 +128,7 @@ class WorkOrderService
      *
      * @param  array<string, mixed>|null  $customerData  validated customer fields when the customer is new
      * @param  array<string, mixed>  $vehicleData  validated vehicle fields
-     * @param  array{complaint: string, odometer_in?: int|null, estimated_completion?: string|null, notes?: string|null}  $data
+     * @param  array{complaint: string, odometer_in?: int|null, fuel_level?: int|null, estimated_completion?: string|null, notes?: string|null}  $data
      * @param  list<string>  $tasks
      * @param  list<int>  $mechanicIds
      */
@@ -149,9 +150,9 @@ class WorkOrderService
     }
 
     /**
-     * Complaint, diagnosis, odometer, estimate and notes.
+     * Complaint, diagnosis, odometer, fuel level, estimate and notes.
      *
-     * @param  array{complaint: string, diagnosis?: string|null, odometer_in?: int|null, estimated_completion?: string|null, notes?: string|null}  $data
+     * @param  array{complaint: string, diagnosis?: string|null, odometer_in?: int|null, fuel_level?: int|null, estimated_completion?: string|null, notes?: string|null}  $data
      */
     public function update(WorkOrder $workOrder, array $data): WorkOrder
     {
@@ -166,6 +167,7 @@ class WorkOrderService
                 'complaint' => trim($data['complaint']),
                 'diagnosis' => $this->nullIfBlank($data['diagnosis'] ?? null),
                 'odometer_in' => $data['odometer_in'] ?? null,
+                'fuel_level' => $data['fuel_level'] ?? null,
                 'estimated_completion' => $data['estimated_completion'] ?? null,
                 'notes' => $this->nullIfBlank($data['notes'] ?? null),
             ])->save();

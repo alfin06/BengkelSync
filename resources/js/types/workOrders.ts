@@ -43,6 +43,8 @@ export interface WorkOrder {
     complaint: string;
     diagnosis: string | null;
     odometer_in: number | null;
+    /** Fuel at check-in in eighths of the tank (0 = E, 8 = F); null when not recorded */
+    fuel_level: number | null;
     /** datetime-local value in branch time, e.g. "2026-10-24T15:30" */
     estimated_completion: string | null;
     estimated_completion_label: string | null;

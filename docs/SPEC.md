@@ -70,7 +70,7 @@ All tables below have `tenant_id` unless marked [global]. [branch] = also has `b
 
 **service_items** (the service catalog): id, code (optional, unique per tenant), name, category (optional), default_price, estimated_minutes, is_active (tenant-wide; same price in all branches). Used jobs cannot be deleted, only deactivated.
 
-**work_orders** [branch]: id, number, vehicle_id, customer_id, status, complaint, diagnosis, odometer_in, estimated_completion, started_at, completed_at, cancel_reason, notes, created_by
+**work_orders** [branch]: id, number, vehicle_id, customer_id, status, complaint, diagnosis, odometer_in, fuel_level (eighths of the tank at check-in, 0 = E … 8 = F, optional; set with a slider and printed on the SPK), estimated_completion, started_at, completed_at, cancel_reason, notes, created_by
 Status flow: `draft → queued → in_progress ⇄ waiting_parts → completed → invoiced → closed`; `cancelled` from any state before `invoiced` (with a reason). A quick job may go from `queued` straight to `completed`, and `completed` can be reopened to `in_progress` until an invoice exists. `invoiced` and `closed` are set by the invoice module only (closed when the invoice is fully paid). `started_at` is set on the first start, `completed_at` on completion.
 - **Parts leave the branch stock when added to a work order** (`work_order_use` movement); an out-of-stock part cannot be added. Removing a part, lowering its quantity, or cancelling the work order puts it back (pilot decision).
 - **Prices on work order lines** are typed or prefilled (catalog default price, part sell price) and can be changed by staff with `work_order.update` (Front Desk and Finance). They are kept on the line, so later price changes do not affect open jobs.
@@ -292,6 +292,7 @@ Output: a prioritized list (must fix / should fix / fine as is) and a proposed m
 - Pilot accounts: Owner (shop owner), Front Desk, Finance (section 2).
 - Settings: the owner can still fix locked invoices (marked in the history); logo per branch (2026-10-24).
 - Invoices from a work order (2026-10-26): jobs on the invoice can differ from the work order (renamed, repriced, removed, added outside the service catalog); parts keep their work order quantities.
+- Fuel at check-in (2026-12-01): a slider in eighths like a car gauge, optional, printed on the SPK so the customer signs for it.
 - WhatsApp (2026-10-26): invoices and kwitansi are sent with a wa.me link from the staff member's own WhatsApp (no paid API); the message carries a signed link to a read-only invoice page that expires after 30 days. Messages are always in Indonesian.
 - Daily summary (2026-10-26): for Owner, branch managers and Finance (`report.view`), printed on A4 with a column for the counted cash and signatures.
 - Part names on invoices (2026-10-26): every part line on an invoice (walk-in, from a work order, or edited) has its own printed name, prefilled with the part's name and editable; stock always follows the part itself.

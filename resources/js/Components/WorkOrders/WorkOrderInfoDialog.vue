@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { watch } from 'vue';
+import FuelLevelInput from '@/Components/WorkOrders/FuelLevelInput.vue';
 import { Button } from '@/Components/ui/button';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/Components/ui/dialog';
 import FormField from '@/Components/ui/FormField.vue';
@@ -14,7 +15,7 @@ import type { WorkOrder } from '@/types/workOrders';
 const props = defineProps<{ workOrder: WorkOrder }>();
 const open = defineModel<boolean>('open', { default: false });
 
-const form = useForm({ complaint: '', diagnosis: '', odometer_in: '', estimated_completion: '', notes: '' });
+const form = useForm({ complaint: '', diagnosis: '', odometer_in: '', fuel_level: null as number | null, estimated_completion: '', notes: '' });
 
 watch(open, (isOpen) => {
     if (isOpen) {
@@ -22,6 +23,7 @@ watch(open, (isOpen) => {
             complaint: props.workOrder.complaint,
             diagnosis: props.workOrder.diagnosis ?? '',
             odometer_in: props.workOrder.odometer_in === null ? '' : String(props.workOrder.odometer_in),
+            fuel_level: props.workOrder.fuel_level,
             estimated_completion: props.workOrder.estimated_completion ?? '',
             notes: props.workOrder.notes ?? '',
         });
@@ -68,6 +70,12 @@ function submit(): void {
                         </template>
                     </FormField>
                 </div>
+
+                <FormField id="info-fuel" :label="$t('work_orders.fields.fuel_level')" :error="form.errors.fuel_level">
+                    <template #default="{ invalid, describedBy }">
+                        <FuelLevelInput id="info-fuel" v-model="form.fuel_level" :invalid="invalid" :described-by="describedBy" />
+                    </template>
+                </FormField>
 
                 <FormField id="info-notes" :label="$t('work_orders.fields.notes')" :error="form.errors.notes">
                     <template #default="{ invalid, describedBy }">

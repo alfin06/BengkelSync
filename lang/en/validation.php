@@ -75,6 +75,7 @@ return [
         'complaint' => 'complaint',
         'diagnosis' => 'diagnosis',
         'odometer_in' => 'odometer',
+        'fuel_level' => 'fuel',
         'estimated_completion' => 'ready by',
         'vehicle_id' => 'vehicle',
         'vehicle.plate_number' => 'plate number',

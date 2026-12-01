@@ -3,6 +3,7 @@ import { Link, useForm } from '@inertiajs/vue3';
 import { Car, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import CustomerPicker from '@/Components/Customers/CustomerPicker.vue';
+import FuelLevelInput from '@/Components/WorkOrders/FuelLevelInput.vue';
 import MechanicToggles from '@/Components/WorkOrders/MechanicToggles.vue';
 import TaskListInput from '@/Components/WorkOrders/TaskListInput.vue';
 import VehicleSearch from '@/Components/WorkOrders/VehicleSearch.vue';
@@ -37,6 +38,7 @@ const form = useForm({
     vehicle: { plate_number: '', make: '', model: '', year: '', color: '' },
     complaint: '',
     odometer_in: '',
+    fuel_level: null as number | null,
     estimated_completion: '',
     notes: '',
     tasks: [] as string[],
@@ -226,6 +228,12 @@ function submit(): void {
                             </template>
                         </FormField>
                     </div>
+
+                    <FormField id="fuel_level" :label="$t('work_orders.fields.fuel_level')" :error="form.errors.fuel_level">
+                        <template #default="{ invalid, describedBy }">
+                            <FuelLevelInput id="fuel_level" v-model="form.fuel_level" :invalid="invalid" :described-by="describedBy" />
+                        </template>
+                    </FormField>
 
                     <FormField id="task-input" :label="$t('work_orders.fields.tasks')" :hint="$t('work_orders.tasks_hint')" :error="errors.tasks">
                         <TaskListInput id="task-input" v-model="form.tasks" />

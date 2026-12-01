@@ -26,6 +26,7 @@ use Illuminate\Support\Carbon;
  * @property string $complaint
  * @property string|null $diagnosis
  * @property int|null $odometer_in
+ * @property int|null $fuel_level eighths of the tank at check-in (0 = E, 8 = F)
  * @property Carbon|null $estimated_completion
  * @property Carbon|null $started_at
  * @property Carbon|null $completed_at
@@ -51,6 +52,7 @@ class WorkOrder extends Model
         'complaint',
         'diagnosis',
         'odometer_in',
+        'fuel_level',
         'estimated_completion',
         'notes',
     ];
@@ -64,6 +66,7 @@ class WorkOrder extends Model
         'status' => 'queued',
         'diagnosis' => null,
         'odometer_in' => null,
+        'fuel_level' => null,
         'estimated_completion' => null,
         'started_at' => null,
         'completed_at' => null,
@@ -77,6 +80,7 @@ class WorkOrder extends Model
         return [
             'status' => WorkOrderStatus::class,
             'odometer_in' => 'integer',
+            'fuel_level' => 'integer',
             'estimated_completion' => 'datetime',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',

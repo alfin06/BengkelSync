@@ -2,6 +2,7 @@
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { ArrowLeft, Printer } from 'lucide-vue-next';
 import { onMounted } from 'vue';
+import FuelGauge from '@/Components/WorkOrders/FuelGauge.vue';
 import { Button, buttonVariants } from '@/Components/ui/button';
 import { formatNumber } from '@/lib/format';
 import type { WorkOrder } from '@/types/workOrders';
@@ -51,6 +52,7 @@ onMounted(print);
                 <p>{{ workOrder.customer.phone }}</p>
                 <p v-if="workOrder.odometer_in !== null"><span class="font-semibold">{{ $t('work_orders.fields.odometer_in') }}:</span> {{ formatNumber(workOrder.odometer_in) }} km</p>
                 <p v-if="workOrder.estimated_completion_label"><span class="font-semibold">{{ $t('work_orders.fields.estimated_completion') }}:</span> {{ workOrder.estimated_completion_label }}</p>
+                <p v-if="workOrder.fuel_level !== null" class="flex items-center gap-2"><span class="font-semibold">{{ $t('work_orders.fields.fuel_level') }}:</span> <FuelGauge :level="workOrder.fuel_level" /></p>
             </section>
 
             <section class="border-b py-3">

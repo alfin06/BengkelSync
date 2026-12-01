@@ -59,6 +59,7 @@ describe('check-in', function () {
             'vehicle' => ['plate_number' => 'h 1234 ab', 'make' => 'Toyota', 'model' => 'Avanza', 'year' => 2019],
             'complaint' => 'AC kurang dingin',
             'odometer_in' => 82_000,
+            'fuel_level' => 3,
             'estimated_completion' => '2026-10-24T15:30',
             'tasks' => ['Cek freon'],
             'mechanic_ids' => [$mechanic->id],
@@ -69,6 +70,7 @@ describe('check-in', function () {
 
             expect($workOrder->vehicle->plate_number)->toBe('H 1234 AB')
                 ->and($workOrder->vehicle->last_odometer)->toBe(82_000)
+                ->and($workOrder->fuel_level)->toBe(3)
                 ->and($workOrder->customer->name)->toBe('Budi Santoso')
                 ->and($workOrder->customer->phone)->toBe('+6281234567890')
                 ->and($workOrder->mechanics->pluck('id')->all())->toBe([$mechanic->id])
@@ -308,6 +310,25 @@ describe('HTTP', function () {
             ->assertSessionHasErrors('qty');
         $this->actingAs($shop->owner)->post(route('work-orders.parts.store', $workOrder), ['part_id' => $part->id, 'qty' => '5', 'unit_price' => 1])
             ->assertSessionHasErrors('business');
+    });
+
+    it('records the fuel level in eighths of the tank, optional and correctable', function () {
+        $shop = provisionTenant();
+        $workOrder = workOrderIn($shop);
+        $frontDesk = userWithRole($shop, RoleName::FrontDesk);
+
+        expect($workOrder->fuel_level)->toBeNull();
+
+        $this->actingAs($frontDesk)->put(route('work-orders.update', $workOrder), ['complaint' => 'Rem bunyi', 'fuel_level' => 9])->assertSessionHasErrors('fuel_level');
+        $this->actingAs($frontDesk)->put(route('work-orders.update', $workOrder), ['complaint' => 'Rem bunyi', 'fuel_level' => -1])->assertSessionHasErrors('fuel_level');
+
+        $this->actingAs($frontDesk)->put(route('work-orders.update', $workOrder), ['complaint' => 'Rem bunyi', 'fuel_level' => 8])->assertSessionHasNoErrors();
+        expect($workOrder->fresh()?->fuel_level)->toBe(8);
+        $this->actingAs($frontDesk)->get(route('work-orders.show', $workOrder))->assertInertia(fn (Assert $page) => $page->where('workOrder.fuel_level', 8));
+
+        // Cleared again when it was recorded by mistake.
+        $this->actingAs($frontDesk)->put(route('work-orders.update', $workOrder), ['complaint' => 'Rem bunyi', 'fuel_level' => null])->assertSessionHasNoErrors();
+        expect($workOrder->fresh()?->fuel_level)->toBeNull();
     });
 
     it('needs work_order.update_closed to edit a closed work order', function () {

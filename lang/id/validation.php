@@ -235,6 +235,7 @@ return [
         'complaint' => 'keluhan',
         'diagnosis' => 'diagnosa',
         'odometer_in' => 'kilometer',
+        'fuel_level' => 'bensin',
         'estimated_completion' => 'perkiraan selesai',
         'vehicle_id' => 'kendaraan',
         'vehicle.plate_number' => 'plat nomor',

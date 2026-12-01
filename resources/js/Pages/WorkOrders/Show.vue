@@ -2,6 +2,7 @@
 import { Link, router, useForm } from '@inertiajs/vue3';
 import { Ban, FileText, Pencil, Plus, Printer, Users, X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
+import FuelGauge from '@/Components/WorkOrders/FuelGauge.vue';
 import MechanicToggles from '@/Components/WorkOrders/MechanicToggles.vue';
 import PartLineDialog from '@/Components/WorkOrders/PartLineDialog.vue';
 import ServiceLineDialog from '@/Components/WorkOrders/ServiceLineDialog.vue';
@@ -291,6 +292,10 @@ const hasParts = computed(() => (props.workOrder.parts ?? []).length > 0);
                         <div v-if="workOrder.odometer_in !== null" class="flex justify-between">
                             <span class="text-muted-foreground">{{ $t('work_orders.fields.odometer_in') }}</span>
                             <span class="tabular-nums">{{ formatNumber(workOrder.odometer_in) }} km</span>
+                        </div>
+                        <div v-if="workOrder.fuel_level !== null" class="flex items-center justify-between">
+                            <span class="text-muted-foreground">{{ $t('work_orders.fields.fuel_level') }}</span>
+                            <FuelGauge :level="workOrder.fuel_level" />
                         </div>
                         <div v-if="workOrder.estimated_completion_label" class="flex justify-between gap-2">
                             <span class="text-muted-foreground">{{ $t('work_orders.fields.estimated_completion') }}</span>

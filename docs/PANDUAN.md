@@ -48,6 +48,7 @@ Nama bengkel demo adalah **Bengkel Demo**, dengan dua cabang: **Pusat** dan **Ca
 1. Buka **SPK** → **Buat SPK**.
 2. Ketik plat nomor. Kalau kendaraan sudah pernah datang, pilih dari daftar. Kalau belum, pilih **Kendaraan baru** lalu isi data kendaraan dan pemiliknya (atau **Pelanggan baru**).
 3. Tulis keluhan pelanggan, kilometer, dan perkiraan jam selesai. Aplikasi memberi peringatan bila kilometer lebih kecil dari kunjungan sebelumnya.
+   - **Bensin**: geser slider dari **E** (kosong) ke **F** (penuh) sesuai jarum bensin mobil, per 1/8 tangki. Boleh dikosongkan (mis. untuk motor); tekan **Kosongkan** bila salah. Isi bensin tercetak di SPK, sehingga pelanggan ikut menandatangani kondisi saat kendaraan masuk, dan bisa diubah lewat **Ubah keterangan**.
 4. Tekan **Simpan & masuk antrian**. Untuk perkiraan biaya yang belum pasti dikerjakan, pakai **Simpan draft**.
 5. Bila perlu, tekan **Cetak SPK** untuk lembar kerja mekanik (tanpa harga).
 
