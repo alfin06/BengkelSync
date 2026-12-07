@@ -7,6 +7,7 @@ use App\Exceptions\BusinessRuleViolation;
 use App\Models\Part;
 use App\Support\Quantity;
 use App\Support\Tenancy\BranchScope;
+use App\Support\WordSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
@@ -33,10 +34,7 @@ class PartService
             ->when($status === 'low', fn (Builder $query) => $query->whereHas('stock', fn (Builder $stock) => $stock
                 ->where('min_stock', '>', 0)
                 ->whereColumn('qty', '<=', 'min_stock')))
-            ->when($term !== '', fn (Builder $query) => $query->where(fn (Builder $where) => $where
-                ->where('name', 'like', '%'.$term.'%')
-                ->orWhere('sku', 'like', '%'.$term.'%')
-                ->orWhere('brand', 'like', '%'.$term.'%')))
+            ->when($term !== '', fn (Builder $query) => WordSearch::apply($query, $term, ['name', 'sku', 'brand', 'category']))
             ->orderBy('name');
     }
 

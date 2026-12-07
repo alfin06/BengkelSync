@@ -5,6 +5,7 @@ namespace App\Services\Catalog;
 use App\Exceptions\BusinessRuleViolation;
 use App\Models\ServiceItem;
 use App\Models\WorkOrderServiceLine;
+use App\Support\WordSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
@@ -21,10 +22,7 @@ class ServiceItemService
 
         return ServiceItem::query()
             ->when($status !== 'all', fn (Builder $query) => $query->where('is_active', $status === 'active'))
-            ->when($term !== '', fn (Builder $query) => $query->where(fn (Builder $where) => $where
-                ->where('name', 'like', '%'.$term.'%')
-                ->orWhere('code', 'like', '%'.$term.'%')
-                ->orWhere('category', 'like', '%'.$term.'%')))
+            ->when($term !== '', fn (Builder $query) => WordSearch::apply($query, $term, ['name', 'code', 'category']))
             // Jobs without a category come last, then alphabetical within each category.
             ->orderByRaw('category IS NULL')
             ->orderBy('category')

@@ -49,7 +49,10 @@ it('filters by status and searches name, code and category', function () {
     expect($totals(['status' => 'inactive']))->toBe(1)
         ->and($totals(['status' => 'all']))->toBe(3)
         ->and($totals(['search' => 'go-0']))->toBe(1)
-        ->and($totals(['search' => 'kaki']))->toBe(1);
+        ->and($totals(['search' => 'kaki']))->toBe(1)
+        // Words match separately, in any order and across fields.
+        ->and($totals(['search' => 'oli perawatan']))->toBe(1)
+        ->and($totals(['search' => 'perawatan spooring']))->toBe(0);
 });
 
 it('adds a service with an integer price and an uppercase code', function () {

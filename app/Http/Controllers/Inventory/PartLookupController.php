@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Part;
 use App\Models\PartBranchStock;
 use App\Support\Quantity;
+use App\Support\WordSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -24,9 +25,7 @@ class PartLookupController extends Controller
         $term = trim($validated['q']);
         $canSeeCost = $request->user()?->can('viewCost', Part::class) ?? false;
 
-        $parts = Part::query()
-            ->where('is_active', true)
-            ->where(fn ($query) => $query->where('name', 'like', '%'.$term.'%')->orWhere('sku', 'like', '%'.$term.'%'))
+        $parts = WordSearch::apply(Part::query()->where('is_active', true), $term, ['name', 'sku', 'brand', 'category'])
             ->orderBy('name')
             ->limit(10)
             ->get();

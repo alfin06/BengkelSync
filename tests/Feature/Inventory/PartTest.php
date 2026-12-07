@@ -120,6 +120,29 @@ it('lists parts with their branch stock and filters low stock', function () {
         ->assertInertia(fn (Assert $page) => $page->where('parts.total', 1)->where('parts.data.0.stock.is_low', true));
 });
 
+it('finds parts by every typed word, in any order and across name, brand, category and SKU', function () {
+    $shop = provisionTenant();
+    partIn($shop, ['name' => 'Filter Oli WL7200', 'brand' => 'WIX', 'category' => 'Filter', 'sku' => 'WX-7200']);
+    partIn($shop, ['name' => 'Filter Oli C-65420', 'brand' => 'Sakura', 'category' => 'Filter', 'sku' => null]);
+    partIn($shop, ['name' => 'Oli 100% sintetik', 'brand' => 'Eni', 'category' => 'Oli', 'sku' => null]);
+
+    $names = fn (string $search): array => collect(
+        $this->actingAs($shop->owner)->get(route('parts.index', ['search' => $search]))->viewData('page')['props']['parts']['data']
+    )->pluck('name')->all();
+
+    expect($names('filter oli wix wl'))->toBe(['Filter Oli WL7200'])
+        ->and($names('WL7200 wix'))->toBe(['Filter Oli WL7200'])
+        ->and($names('wx-7200'))->toBe(['Filter Oli WL7200'])
+        ->and($names('  filter   oli '))->toBe(['Filter Oli C-65420', 'Filter Oli WL7200'])
+        ->and($names('filter bosch'))->toBe([])
+        // A typed % is a literal character, not a wildcard.
+        ->and($names('100%'))->toBe(['Oli 100% sintetik'])
+        ->and($names('%'))->toBe(['Oli 100% sintetik']);
+
+    $lookup = $this->actingAs($shop->owner)->getJson(route('parts.lookup', ['q' => 'oli wix filter']))->assertOk()->json();
+    expect(collect($lookup)->pluck('name')->all())->toBe(['Filter Oli WL7200']);
+});
+
 it('blocks deleting a part with stock history, but allows deactivating it', function () {
     $shop = provisionTenant();
     $part = partIn($shop);
