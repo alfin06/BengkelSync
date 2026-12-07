@@ -7,6 +7,7 @@ use App\Enums\PaymentMethodType;
 use App\Exceptions\BusinessRuleViolation;
 use App\Models\Branch;
 use App\Models\CashAccount;
+use App\Models\Payment;
 use App\Models\PaymentMethod;
 use App\Support\Money;
 use App\Support\Tenancy\TenantContext;
@@ -131,6 +132,12 @@ class CashSetupService
      */
     public function deleteMethod(PaymentMethod $method): void
     {
+        // Customer payments keep pointing at their method (also voided ones), so a used
+        // method can only be deactivated.
+        if (Payment::query()->where('payment_method_id', $method->id)->exists()) {
+            throw new BusinessRuleViolation(__('cash.method_delete_blocked'));
+        }
+
         DB::transaction(fn () => $method->delete());
     }
 

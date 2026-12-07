@@ -67,6 +67,7 @@
     "cash.history": "History",
     "cash.history_empty": "No transactions in this period.",
     "cash.insufficient": "Not enough money in :account. Current balance: :balance.",
+    "cash.method_delete_blocked": "This method has been used for payments, so it cannot be deleted. Deactivate it instead.",
     "cash.method_deleted": "Method \":name\" deleted.",
     "cash.method_saved": "Method \":name\" saved.",
     "cash.method_type.cash": "Cash",

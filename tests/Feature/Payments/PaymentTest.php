@@ -316,3 +316,24 @@ it('keeps receipts and payments isolated per tenant', function () {
     assertTenantIsolated(PaymentReceipt::class, $make);
     assertTenantIsolated(Payment::class, fn (ProvisionedTenant $shop) => $make($shop)->payments()->firstOrFail());
 });
+
+it('refuses to delete a payment method used for a payment, even a voided one, but deletes an unused one', function () {
+    $shop = provisionTenant();
+    [$invoice] = unpaidInvoice($shop);
+    $used = bankMethod($shop);
+    $unused = bankMethod($shop);
+    $receipt = payments($shop, fn (PaymentService $service) => $service->checkout($invoice, jakartaToday(), [['method' => $used, 'amount' => 200_000]]));
+    payments($shop, fn (PaymentService $service) => $service->voidReceipt($receipt, 'Salah input'));
+
+    $this->actingAs($shop->owner)
+        ->delete(route('settings.payments.methods.destroy', $used))
+        ->assertSessionHas('error', __('cash.method_delete_blocked'));
+    $this->actingAs($shop->owner)
+        ->delete(route('settings.payments.methods.destroy', $unused))
+        ->assertSessionHas('success');
+
+    inTenant($shop->tenant, $shop->branch, function () use ($used, $unused) {
+        expect(PaymentMethod::query()->whereKey($used->id)->exists())->toBeTrue()
+            ->and(PaymentMethod::query()->whereKey($unused->id)->exists())->toBeFalse();
+    });
+});

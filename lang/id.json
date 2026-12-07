@@ -67,6 +67,7 @@
     "cash.history": "Riwayat",
     "cash.history_empty": "Belum ada transaksi di periode ini.",
     "cash.insufficient": "Saldo :account tidak cukup. Saldo saat ini :balance.",
+    "cash.method_delete_blocked": "Metode ini sudah dipakai untuk pembayaran, jadi tidak bisa dihapus. Nonaktifkan saja.",
     "cash.method_deleted": "Metode \":name\" dihapus.",
     "cash.method_saved": "Metode \":name\" disimpan.",
     "cash.method_type.cash": "Tunai",
