@@ -46,12 +46,12 @@ describe('shop and branch details', function () {
     it('lets the owner rename the shop and set the lock period, with an audit entry', function () {
         $shop = provisionTenant();
 
-        $this->actingAs($shop->owner)->put(route('settings.shop.update'), ['name' => 'Bengkel Kalimas Lumas', 'invoice_lock_days' => 30])->assertSessionHasNoErrors();
+        $this->actingAs($shop->owner)->put(route('settings.shop.update'), ['name' => 'Bengkel Maju Jaya', 'invoice_lock_days' => 30])->assertSessionHasNoErrors();
 
         $tenant = $shop->tenant->fresh();
-        expect($tenant?->name)->toBe('Bengkel Kalimas Lumas')
+        expect($tenant?->name)->toBe('Bengkel Maju Jaya')
             ->and($tenant?->invoiceLockDays())->toBe(30)
-            ->and(inTenant($shop->tenant, null, fn () => AuditLog::query()->where('action', 'shop_settings_changed')->value('new_values')))->toBe(['name' => 'Bengkel Kalimas Lumas', 'invoice_lock_days' => 30]);
+            ->and(inTenant($shop->tenant, null, fn () => AuditLog::query()->where('action', 'shop_settings_changed')->value('new_values')))->toBe(['name' => 'Bengkel Maju Jaya', 'invoice_lock_days' => 30]);
     });
 
     it('keeps shop settings to the owner, branch details to branch managers', function () {
@@ -59,11 +59,11 @@ describe('shop and branch details', function () {
         $manager = userWithRole($shop, RoleName::BranchManager);
 
         $this->actingAs($manager)->put(route('settings.shop.update'), ['name' => 'X'])->assertForbidden();
-        $this->actingAs($manager)->put(route('settings.branches.update', $shop->branch), ['name' => 'Pusat Surabaya', 'code' => $shop->branch->code, 'timezone' => 'Asia/Jakarta', 'address' => 'Jl. Kalimas 1', 'phone' => '031 1234567'])->assertSessionHasNoErrors();
+        $this->actingAs($manager)->put(route('settings.branches.update', $shop->branch), ['name' => 'Pusat Surabaya', 'code' => $shop->branch->code, 'timezone' => 'Asia/Jakarta', 'address' => 'Jl. Merdeka 1', 'phone' => '031 1234567'])->assertSessionHasNoErrors();
         $this->actingAs(userWithRole($shop, RoleName::FrontDesk))->get(route('settings.shop.edit'))->assertForbidden();
 
         $this->actingAs($manager)->get(route('settings.shop.edit'))
-            ->assertInertia(fn (Assert $page) => $page->component('Settings/Shop')->where('shop', null)->where('branchList.0.address', 'Jl. Kalimas 1')->where('can.createBranch', false));
+            ->assertInertia(fn (Assert $page) => $page->component('Settings/Shop')->where('shop', null)->where('branchList.0.address', 'Jl. Merdeka 1')->where('can.createBranch', false));
 
         expect($shop->branch->fresh()?->phone)->toBe('+62311234567');
     });

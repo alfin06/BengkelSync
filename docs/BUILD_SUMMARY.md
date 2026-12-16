@@ -8,7 +8,7 @@ Status on 2026-10-24. Written for the review before pushing to `main`, and as th
 |---|---|
 | Scope done | SPEC §9 **Phase 0** (foundation), **Phase 1** (core operations) and **Phase 2** (management): every checklist item ticked |
 | Not done yet | SPEC §9 **Pilot launch**: production server and backups, CSV import of the shop's data, Indonesian user guide (first draft: [PANDUAN.md](PANDUAN.md)) |
-| Pilot shop | Bengkel Kalimas Lumas (not live; no production data) |
+| Pilot shop | one real shop (name kept out of the public repo) |
 | Tests | 425 Pest tests, 2.098 assertions, all passing (`php artisan test --parallel`) |
 | Checks | PHPStan level 6 clean, Pint clean, `vue-tsc` clean, `npm run build` passes |
 | Pushed to GitHub | **Nothing from Phase 0 onwards.** Only the rewritten `main` (history without the old DB dump) |
@@ -194,6 +194,6 @@ These shaped the design. They are also recorded in SPEC §11.
 1. **Review** this branch chain and push to `main` (section 2).
 2. **Pilot launch** (SPEC §9):
    - production server with HTTPS, daily backups with a tested restore, error tracking;
-   - import Bengkel Kalimas Lumas' customers, vehicles and parts from CSV/Excel;
+   - import the pilot shop's customers, vehicles and parts from CSV/Excel;
    - a short user guide in Indonesian for Front Desk, Finance and the Owner.
 3. **Before go-live:** check printing on the real printer and paper; create the real shop with `php artisan tenant:create`; set the branch details, logo, tax choice, cash accounts, payment methods and opening balances.

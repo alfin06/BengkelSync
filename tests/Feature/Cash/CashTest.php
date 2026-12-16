@@ -194,8 +194,8 @@ describe('payment settings', function () {
 
         $this->actingAs($finance)->get(route('settings.payments.index'))->assertForbidden();
 
-        $this->actingAs($manager)->post(route('settings.payments.accounts.store'), ['name' => 'BCA Anton', 'type' => 'bank'])->assertSessionHasNoErrors();
-        $bca = inTenant($shop->tenant, $shop->branch, fn () => CashAccount::query()->where('name', 'BCA Anton')->sole());
+        $this->actingAs($manager)->post(route('settings.payments.accounts.store'), ['name' => 'BCA Utama', 'type' => 'bank'])->assertSessionHasNoErrors();
+        $bca = inTenant($shop->tenant, $shop->branch, fn () => CashAccount::query()->where('name', 'BCA Utama')->sole());
 
         $this->actingAs($manager)->post(route('settings.payments.methods.store'), [
             'name' => 'Kartu Kredit',

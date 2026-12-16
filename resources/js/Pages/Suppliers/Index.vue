@@ -48,10 +48,10 @@ function openDialog(supplier: Supplier | null): void {
         </EmptyState>
 
         <ul v-else class="grid gap-3 md:grid-cols-2">
-            <li v-for="supplier in suppliers.data" :key="supplier.id" class="grid gap-3 rounded-lg border bg-card p-4">
-                <div class="flex items-start gap-3">
+            <li v-for="supplier in suppliers.data" :key="supplier.id" class="grid min-w-0 gap-3 rounded-lg border bg-card p-4">
+                <div class="flex min-w-0 items-start gap-3">
                     <span class="min-w-0 flex-1">
-                        <span class="block font-medium">{{ supplier.name }}</span>
+                        <span class="block break-words font-medium">{{ supplier.name }}</span>
                         <span v-if="supplier.sales_name" class="block text-sm text-muted-foreground">{{ $t('suppliers.sales', { name: supplier.sales_name }) }}</span>
                         <span v-if="supplier.address" class="block truncate text-sm text-muted-foreground">{{ supplier.address }}</span>
                     </span>

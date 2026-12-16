@@ -84,7 +84,7 @@ tests/                           Breeze defaults only
 | 3 | Roles / server-side authorization | One `role` column and two middlewares. **Most write routes only require `auth`.** The four Gates in `AppServiceProvider` are never called. The `routes/web.php:77` comment says "Protected by `$user->canManageData()` in Controllers", but `canManageData()` is never called. With the uncommitted change, the `staff` middleware lets every role through, so it no longer restricts anything. See must-fix M2. |
 | 4 | Money columns, rounding in Vue | All money is `decimal(15,2)`, except `expenses.amount` (`int`) and `parts.discount_percent`. PHP uses floats (`Part::getFinalPriceAttribute`, the WAC in `PartController::restock`, `(float)` casts). **Invoice totals, line subtotals, and the 3% surcharge are computed in Vue** (`Invoices/Create.vue`), and the server recomputes from client-supplied prices. |
 | 5 | Where business logic lives | In controllers (invoice totals, stock, WhatsApp text, WAC, status changes) and in Vue (totals, surcharge, status juggling). A few model accessors run queries. No services. |
-| 6 | Hardcoded strings vs translations | **No translations at all.** No `lang/` directory. 41 hardcoded flash messages in PHP, and every Vue label is inline Indonesian (with some English). Shop-specific text is hardcoded too: "Bengkel Kalimas Lumas" in `DashboardController`, and "Transfer Anton / Martino" in `Invoices/Create.vue`. |
+| 6 | Hardcoded strings vs translations | **No translations at all.** No `lang/` directory. 41 hardcoded flash messages in PHP, and every Vue label is inline Indonesian (with some English). Shop-specific text is hardcoded too: the shop's name in `DashboardController`, and the owners' bank transfer names in `Invoices/Create.vue`. |
 | 7 | Inventory: direct or via movements | **Direct.** `parts.stock` is incremented or decremented in `WorkOrderController` (add, change qty, remove, destroy), `InvoiceController` (store, reopen), `StockEntryController`, `PartController::restock`, and can be overwritten through `PartController::update`. No movements table, no row locking, and a transaction only in some places. |
 | 8 | Document numbering | **None.** Invoices are shown as `INV-#{id}`. WOs have no number. Nothing is race-safe because nothing is numbered. |
 | 9 | Validation / mass assignment | Inline `$request->validate()` in most actions; **`InvoiceController::store` and `settle` validate nothing.** Every model uses `$fillable` (good). `WorkOrder` allows `created_at` to be filled, and it is set from an unvalidated request date. |
@@ -265,7 +265,7 @@ Shift every `timestamp`/`datetime` column by −7h in one migration and set `app
 
 | Question | Answer |
 |---|---|
-| 1. Live shop | Bengkel Kalimas Lumas is the pilot shop and is **not using the app yet**, so there is no production data (see section 5). |
+| 1. Live shop | The shop named in the old code is the pilot shop and is **not using the app yet**, so there is no production data (see section 5). |
 | 4. Roles | Owner (the shop owner), Front Desk, Finance. Approved; written into SPEC section 2. |
 | 5. Mechanics | Records without a login. NIK and KTP are kept, encrypted and on a private disk (SPEC section 4). |
 | 9. Supplier debt and petty cash | MVP scope. Design approved; written into SPEC sections 4, 7, 9. |
@@ -309,10 +309,10 @@ Use separate tables, not the polymorphic `payments`. Customer and supplier money
 - **`supplier_payments` [branch]:** `purchase_id`, `paid_at`, `amount`, `cash_account_id`, `reference`, `paid_by`. Recalculates the purchase status in `PurchaseService`.
 
 ### Petty cash and named accounts
-One small ledger replaces both `settings.petty_cash_balance` (a stored balance drifts) and the hardcoded "Transfer Anton / QRIS BCA" list:
+One small ledger replaces both `settings.petty_cash_balance` (a stored balance drifts) and the hardcoded "Transfer BCA / QRIS BCA" list:
 
 - **`cash_accounts` [branch]:** `name`, `type` (cash_drawer|petty_cash|bank|qris|card_terminal), `is_active`.
-  - Pilot accounts: Laci Kasir, Kas Kecil, BCA Anton, BCA Martino, QRIS BCA, QRIS Mega, EDC BCA.
+  - Pilot accounts: Laci Kasir, Kas Kecil, two owners' BCA accounts, QRIS BCA, QRIS Mega, EDC BCA.
 - **`cash_movements` [branch]:** `cash_account_id`, `amount` (signed), `type` (customer_payment|supplier_payment|expense|transfer_in|transfer_out|adjustment), `reference_type/id`, `note`, `created_by`.
   - The balance is the sum of movements.
   - Petty-cash top-ups are a transfer from Laci Kasir to Kas Kecil.
@@ -325,7 +325,7 @@ The three WIP migrations have only run on dev databases (to be confirmed for pro
 
 ## 8. Questions for you
 
-1. **Is this code already running live at a shop** (the reminder text names "Bengkel Kalimas Lumas")? Is that the pilot shop? If it is, I need a schema-only dump of production to confirm which migrations ran there and whether the schema drift in M10 exists in production too.
+1. **Is this code already running live at a shop** (the reminder text names a real shop)? Is that the pilot shop? If it is, I need a schema-only dump of production to confirm which migrations ran there and whether the schema drift in M10 exists in production too.
 2. **Laravel version:** the code is on Laravel 13.5, while CLAUDE.md says 12. Should I update CLAUDE.md to 13? (Recommended; downgrading has no benefit.)
 3. **TypeScript:** OK to add the real toolchain (`typescript`, `vue-tsc`, `tsconfig.json`, rename `app.js` → `app.ts`)? Pages already use `lang="ts"`.
 4. **Role mapping:** `admin` → Owner is clear. What should `finance` and `staff` become: Cashier, Service Advisor, Branch Manager, or a custom role per person?
@@ -334,7 +334,7 @@ The three WIP migrations have only run on dev databases (to be confirmed for pro
 7. **Draft invoices:** today an invoice is saved as a draft while the car is still being worked on. The SPEC has no draft invoice status; the WO holds the lines until it is invoiced. Is it OK to drop invoice drafts and migrate existing drafts back onto their WOs?
 8. **Pricing details:** should `parts.discount_percent` (per-part standing discount) stay? Should the **3% surcharge** for credit card and non-BCA debit stay, and if so, as an `other` invoice line driven by a branch setting?
 9. **Uncommitted WIP:** supplier debt (unpaid stock entries plus their payments) and petty cash (`payment_source`, `petty_cash_balance`) are not in the SPEC. Should I add them to the MVP scope (and the SPEC), or park them? Either way, I'd like to discard the polymorphic `payments` migration in favour of the SPEC design. Has it been run anywhere?
-10. **Payment methods:** the shop uses specific accounts ("Transfer Anton", "Transfer Martino", "QRIS BCA", "QRIS MEGA", "Debit BCA"). Is it OK to model these as the SPEC method enum plus a configurable "account" per branch?
+10. **Payment methods:** the shop uses specific accounts (transfers to two owners' BCA accounts, "QRIS BCA", "QRIS MEGA", "Debit BCA"). Is it OK to model these as the SPEC method enum plus a configurable "account" per branch?
 11. **Google login:** keep it (it is not in the SPEC) or remove it?
 12. **Stock count:** since current stock numbers are unreliable (M5), can the shop do a physical stock count just before go-live to set opening balances?
 13. **Customer phones:** customers have up to three phones. Should they map to `phone` + `whatsapp` with any third number moved to `notes`, or should I keep a separate list of contacts?

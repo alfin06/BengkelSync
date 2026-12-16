@@ -105,19 +105,19 @@ class DemoSeeder extends Seeder
         $setup = app(CashSetupService::class);
         $cash = app(CashService::class);
 
-        $anton = $setup->createAccount(['name' => 'BCA Anton', 'type' => 'bank', 'sort' => 3]);
-        $martino = $setup->createAccount(['name' => 'BCA Martino', 'type' => 'bank', 'sort' => 4]);
+        $bcaMain = $setup->createAccount(['name' => 'BCA Utama', 'type' => 'bank', 'sort' => 3]);
+        $bcaSecond = $setup->createAccount(['name' => 'BCA Kedua', 'type' => 'bank', 'sort' => 4]);
         $mega = $setup->createAccount(['name' => 'Bank Mega', 'type' => 'bank', 'sort' => 5]);
 
         $methods = [
             // [name, type, account, surcharge %, needs reference]
-            ['QRIS BCA', 'qris', $anton, '0', false],
+            ['QRIS BCA', 'qris', $bcaMain, '0', false],
             ['QRIS Mega', 'qris', $mega, '0', false],
-            ['Transfer BCA Anton', 'transfer', $anton, '0', false],
-            ['Transfer BCA Martino', 'transfer', $martino, '0', false],
-            ['Debit BCA', 'debit', $anton, '0', true],
-            ['Debit non-BCA', 'debit', $anton, '3', true],
-            ['Kartu Kredit', 'credit_card', $anton, '3', true],
+            ['Transfer BCA Utama', 'transfer', $bcaMain, '0', false],
+            ['Transfer BCA Kedua', 'transfer', $bcaSecond, '0', false],
+            ['Debit BCA', 'debit', $bcaMain, '0', true],
+            ['Debit non-BCA', 'debit', $bcaMain, '3', true],
+            ['Kartu Kredit', 'credit_card', $bcaMain, '3', true],
         ];
 
         foreach ($methods as $sort => [$name, $type, $account, $surcharge, $reference]) {
@@ -134,7 +134,7 @@ class DemoSeeder extends Seeder
         [$drawer, $petty] = CashAccount::query()->orderBy('sort')->limit(2)->get()->all();
         $cash->countTo($drawer, 1_500_000, __('stock.opening_balance'));
         $cash->countTo($petty, 300_000, __('stock.opening_balance'));
-        $cash->countTo($anton, 25_000_000, __('stock.opening_balance'));
+        $cash->countTo($bcaMain, 25_000_000, __('stock.opening_balance'));
         $cash->transfer($drawer, $petty, 200_000, 'Isi kas kecil');
     }
 
@@ -166,7 +166,7 @@ class DemoSeeder extends Seeder
             'category_id' => $category('Gaji & bonus'),
             'description' => 'Bonus mingguan mekanik',
             'amount' => 500_000,
-            'cash_account_id' => CashAccount::query()->where('name', 'BCA Anton')->value('id'),
+            'cash_account_id' => CashAccount::query()->where('name', 'BCA Utama')->value('id'),
         ]);
     }
 
@@ -269,7 +269,7 @@ class DemoSeeder extends Seeder
         [$first, $second, $third] = Supplier::query()->orderBy('id')->limit(3)->get()->all();
         $part = fn (string $sku): int => Part::query()->where('sku', $sku)->value('id');
         $drawer = CashAccount::query()->where('type', 'cash_drawer')->firstOrFail();
-        $bank = CashAccount::query()->where('name', 'BCA Anton')->firstOrFail();
+        $bank = CashAccount::query()->where('name', 'BCA Utama')->firstOrFail();
 
         $purchases->create($first, ['purchase_date' => $today->toDateString(), 'supplier_ref' => 'NT-0412'], [
             ['part_id' => $part('BUSI-K16'), 'qty' => 400, 'unit_cost' => 25_000],

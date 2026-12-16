@@ -102,7 +102,7 @@ There is no public sign-up yet. Create a shop and its owner account with:
 php artisan tenant:create
 ```
 
-It asks for the shop name, first branch and code (used in document numbers, e.g. `KLM/INV/2026/00001`), and the owner's name, email and password. Leave the password empty to generate one; it is shown once.
+It asks for the shop name, first branch and code (used in document numbers, e.g. `JKT1/INV/2026/00001`), and the owner's name, email and password. Leave the password empty to generate one; it is shown once.
 
 ## Deployment
 

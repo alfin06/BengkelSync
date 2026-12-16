@@ -23,7 +23,7 @@ final class CreateTenantCommand extends Command
     protected $signature = 'tenant:create
         {--shop= : Shop (tenant) name}
         {--branch= : First branch name}
-        {--code= : Branch code used in document numbers, e.g. KLM}
+        {--code= : Branch code used in document numbers, e.g. JKT1}
         {--timezone=Asia/Jakarta : Branch timezone}
         {--owner= : Owner name}
         {--email= : Owner email (login)}

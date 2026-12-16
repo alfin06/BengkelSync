@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $tenant_id
  * @property int $branch_id
- * @property string $number e.g. KLM/PB/2026/00001
+ * @property string $number e.g. JKT1/PB/2026/00001
  * @property int $supplier_id
  * @property string|null $supplier_ref
  * @property Carbon $purchase_date

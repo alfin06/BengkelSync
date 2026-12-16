@@ -71,14 +71,14 @@ function savePassword(): void {
 
         <ul v-else class="divide-y rounded-lg border bg-card">
             <li v-for="user in users.data" :key="user.id" class="flex flex-wrap items-start gap-3 p-4 text-sm">
-                <span class="min-w-0 flex-1">
+                <span class="min-w-0 flex-1 basis-64">
                     <span class="flex flex-wrap items-center gap-2">
                         <span class="font-medium">{{ user.name }}</span>
                         <Badge v-if="user.role_label" tone="info">{{ user.role_label }}</Badge>
                         <Badge v-if="!user.is_active">{{ $t('users_admin.inactive') }}</Badge>
                         <Badge v-if="user.is_self" tone="success">{{ $t('users_admin.you') }}</Badge>
                     </span>
-                    <span class="block text-muted-foreground">{{ user.email }}<template v-if="user.phone"> · {{ user.phone }}</template></span>
+                    <span class="block break-all text-muted-foreground">{{ user.email }}<template v-if="user.phone"> · {{ user.phone }}</template></span>
                     <span class="block text-xs text-muted-foreground">
                         {{ user.all_branches ? $t('users_admin.all_branches') : user.branch_names.join(', ') || $t('users_admin.no_branch') }}
                         · {{ user.last_login_label ? $t('users_admin.last_login', { date: user.last_login_label }) : $t('users_admin.never_logged_in') }}

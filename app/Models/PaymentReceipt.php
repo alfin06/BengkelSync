@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $tenant_id
  * @property int $branch_id
- * @property string $number e.g. KLM/KW/2026/00001
+ * @property string $number e.g. JKT1/KW/2026/00001
  * @property int $invoice_id
  * @property Carbon $paid_on
  * @property int $amount applied to the invoice when received (cancelled lines included)

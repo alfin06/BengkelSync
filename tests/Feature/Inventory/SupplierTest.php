@@ -13,7 +13,7 @@ function validSupplier(array $overrides = []): array
         'whatsapp' => '0812 1111 2222',
         'sales_name' => 'Pak Andi',
         'email' => null,
-        'address' => 'Jl. Pemuda 10, Semarang',
+        'address' => 'Jl. Pemuda 10, Jakarta',
         'npwp' => null,
         'notes' => null,
         ...$overrides,

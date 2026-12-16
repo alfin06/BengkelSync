@@ -98,10 +98,10 @@ Status flow: `draft → queued → in_progress ⇄ waiting_parts → completed �
 - The sum of lines may not exceed the invoice's outstanding balance. Overpayment is only possible as cash change.
 - Card surcharge is stored on the payment line, not as an invoice line, so paying never changes an issued invoice. It is reported as surcharge income.
 
-**payment_methods** [branch]: id, name (e.g. "Tunai", "QRIS BCA", "Debit BCA", "Debit non-BCA", "Kartu Kredit", "Transfer BCA Anton"), type (cash|transfer|qris|debit|credit_card|other), cash_account_id (where the money lands), surcharge_percent (default 0), needs_reference (bool), is_active, sort. Managed in settings; replaces hardcoded payment lists.
+**payment_methods** [branch]: id, name (e.g. "Tunai", "QRIS BCA", "Debit BCA", "Debit non-BCA", "Kartu Kredit", "Transfer BCA Utama"), type (cash|transfer|qris|debit|credit_card|other), cash_account_id (where the money lands), surcharge_percent (default 0), needs_reference (bool), is_active, sort. Managed in settings; replaces hardcoded payment lists.
 
 **Cash and petty cash.**
-**cash_accounts** [branch]: id, name (e.g. "Laci Kasir", "Kas Kecil", "BCA Anton"), type (cash_drawer|petty_cash|bank|other), is_active, sort. Physical cash (drawer, petty cash) can never go below zero; bank and other accounts may. Bank and other balances are only visible with dashboard.view_financials. Accounts and payment methods are managed with branch.update. Every new branch gets "Laci Kasir", "Kas Kecil" and the method "Tunai".
+**cash_accounts** [branch]: id, name (e.g. "Laci Kasir", "Kas Kecil", "BCA Utama"), type (cash_drawer|petty_cash|bank|other), is_active, sort. Physical cash (drawer, petty cash) can never go below zero; bank and other accounts may. Bank and other balances are only visible with dashboard.view_financials. Accounts and payment methods are managed with branch.update. Every new branch gets "Laci Kasir", "Kas Kecil" and the method "Tunai".
 **cash_movements** [branch]: cash_account_id, amount (signed), balance_after, transfer_group, type (customer_payment|supplier_payment|expense|transfer_in|transfer_out|adjustment), reference_type, reference_id, note, created_by, created_at. The balance of an account is the sum of its movements; it is never stored as an editable number.
 - A top-up of petty cash is a transfer: one `transfer_out` and one `transfer_in` row, written together with `cash.transfer`.
 - A cash count that differs from the system balance is recorded as an `adjustment` with a required reason (`cash.adjust`).
@@ -286,7 +286,7 @@ Output: a prioritized list (must fix / should fix / fine as is) and a proposed m
 - One email = one tenant. A person cannot belong to two tenants.
 - Service and part prices are the same across all branches of a tenant (per-branch pricing may come after the pilot).
 - First release is an MVP piloted in one shop (section 9).
-- Pilot shop: Bengkel Kalimas Lumas (2026-10-24).
+- Pilot shop chosen (2026-10-24); its name stays out of this public repo.
 - The pilot shop is not using the app yet. There is no production data to migrate.
 - Mechanics are records without a login (no device at their workstation). Staff assign them to work orders. NIK and KTP photo are kept (needed by the shop) and protected.
 - Pilot accounts: Owner (shop owner), Front Desk, Finance (section 2).

@@ -74,7 +74,7 @@ function restoreBranch(branch: BranchRow): void {
             </template>
         </PageHeader>
 
-        <div class="grid max-w-2xl gap-6">
+        <div class="grid max-w-2xl gap-6 [&>*]:min-w-0">
             <Card v-if="shop">
                 <CardHeader><CardTitle>{{ $t('shop_settings.shop') }}</CardTitle></CardHeader>
                 <CardContent>

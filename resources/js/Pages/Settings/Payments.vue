@@ -197,7 +197,7 @@ function destroy(): void {
                     </DialogHeader>
                     <FormField id="account-name" :label="$t('payment_settings.fields.name')" :error="accountForm.errors.name" required>
                         <template #default="{ invalid, describedBy }">
-                            <Input id="account-name" v-model="accountForm.name" placeholder="BCA Anton" :invalid="invalid" :aria-describedby="describedBy" />
+                            <Input id="account-name" v-model="accountForm.name" placeholder="BCA Utama" :invalid="invalid" :aria-describedby="describedBy" />
                         </template>
                     </FormField>
                     <FormField id="account-type" :label="$t('payment_settings.fields.type')" :error="accountForm.errors.type" required>

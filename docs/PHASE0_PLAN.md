@@ -113,7 +113,7 @@ Exact versions are whatever Composer and npm resolve for Laravel 13 / PHPUnit 12
 5. **Frontend permissions:** the user's permission list is shared with Inertia for showing and hiding UI, through a typed `can('invoice.void')` helper. The server still checks every action.
 
 ### 0.6 `tenant:create` command
-1. The command asks for the shop name, the branch name and code (e.g. `KLM`), the timezone (default `Asia/Jakarta`), and the owner's name and email. The owner password is typed in hidden or generated and shown once.
+1. The command asks for the shop name, the branch name and code (e.g. `JKT1`), the timezone (default `Asia/Jakarta`), and the owner's name and email. The owner password is typed in hidden or generated and shown once.
 2. **`TenantProvisioner`** creates everything in one transaction: the tenant, first branch, default roles, and owner. Each Phase 1 module adds its own defaults here, for example payment methods, cash accounts, and expense categories.
 3. Tests cover a full provision and rollback on failure.
 
@@ -145,7 +145,7 @@ Exact versions are whatever Composer and npm resolve for Laravel 13 / PHPUnit 12
   The TS twin `formatRupiah` and a `<MoneyInput>` that formats as you type use the same rules.
 - **`DocumentNumber::next($branch, 'INV')`:**
   - locks the `document_sequences` row with `FOR UPDATE` and resets per year
-  - format `KLM/INV/2026/00001`
+  - format `JKT1/INV/2026/00001`
   - a concurrency test runs many parallel calls and asserts there are no duplicates
 - **`Phone`:** accepts `08…`, `628…`, `+628…`, and spaces or dashes. Stores `+628…` and displays `0812-3456-7890`.
 - **`PlateNumber`:** uppercases and normalizes spacing (`b1234xyz` → `B 1234 XYZ`), and validates the Indonesian pattern.

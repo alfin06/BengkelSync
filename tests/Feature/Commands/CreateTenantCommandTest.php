@@ -9,11 +9,11 @@ use Illuminate\Support\Facades\Hash;
 function createTenantOptions(array $overrides = []): array
 {
     return [
-        '--shop' => 'Bengkel Kalimas Lumas',
+        '--shop' => 'Bengkel Maju Jaya',
         '--branch' => 'Pusat',
-        '--code' => 'klm',
+        '--code' => 'jkt1',
         '--owner' => 'Pak Pemilik',
-        '--email' => 'Owner@Kalimas.test',
+        '--email' => 'Owner@MajuJaya.test',
         '--password' => 'rahasia123',
         '--no-interaction' => true,
         ...$overrides,
@@ -22,20 +22,20 @@ function createTenantOptions(array $overrides = []): array
 
 it('creates a tenant with its branch, roles and owner', function () {
     $this->artisan('tenant:create', createTenantOptions())
-        ->expectsOutputToContain('Bengkel Kalimas Lumas')
+        ->expectsOutputToContain('Bengkel Maju Jaya')
         ->assertSuccessful();
 
-    $tenant = Tenant::query()->where('name', 'Bengkel Kalimas Lumas')->firstOrFail();
-    $owner = User::query()->where('email', 'owner@kalimas.test')->firstOrFail();
+    $tenant = Tenant::query()->where('name', 'Bengkel Maju Jaya')->firstOrFail();
+    $owner = User::query()->where('email', 'owner@majujaya.test')->firstOrFail();
 
-    expect($tenant->slug)->toBe('bengkel-kalimas-lumas')
+    expect($tenant->slug)->toBe('bengkel-maju-jaya')
         ->and($owner->tenant_id)->toBe($tenant->id)
         ->and($owner->all_branches)->toBeTrue()
         ->and(Hash::check('rahasia123', $owner->password))->toBeTrue();
 
     inTenant($tenant, null, function () use ($owner) {
         expect($owner->hasRole(RoleName::Owner->value))->toBeTrue()
-            ->and($owner->branches()->pluck('code')->all())->toBe(['KLM']);
+            ->and($owner->branches()->pluck('code')->all())->toBe(['JKT1']);
     });
 });
 

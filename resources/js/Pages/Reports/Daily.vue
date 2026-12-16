@@ -43,31 +43,31 @@ function go(date: string): void {
             </template>
         </PageHeader>
 
-        <div class="mb-6 flex items-center gap-2">
+        <div class="mb-6 flex flex-wrap items-center gap-2">
             <Button variant="outline" size="icon" :aria-label="$t('daily_summary.previous_day')" @click="go(shift(-1))"><ChevronLeft aria-hidden="true" /></Button>
             <Input type="date" class="w-44" :model-value="summary.date" :max="today" :aria-label="$t('daily_summary.date')" @change="(event: Event) => go((event.target as HTMLInputElement).value)" />
             <Button variant="outline" size="icon" :disabled="isToday" :aria-label="$t('daily_summary.next_day')" @click="go(shift(1))"><ChevronRight aria-hidden="true" /></Button>
-            <span class="text-sm text-muted-foreground">{{ formatDate(summary.date) }}</span>
+            <span class="basis-full text-sm text-muted-foreground sm:basis-auto">{{ formatDate(summary.date) }}</span>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-2">
+        <div class="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
             <Card>
                 <CardHeader><CardTitle>{{ $t('daily_summary.sales') }}</CardTitle></CardHeader>
                 <CardContent class="grid gap-2 text-sm">
-                    <div class="flex justify-between"><span>{{ $t('daily_summary.invoice_count') }}</span><span class="tabular-nums">{{ summary.sales.count }}</span></div>
-                    <div class="flex justify-between"><span>{{ $t('daily_summary.sales_without_tax') }}</span><span class="font-semibold tabular-nums">{{ summary.sales.sales_label }}</span></div>
-                    <div class="flex justify-between text-muted-foreground"><span>{{ $t('daily_summary.discounts') }}</span><span class="tabular-nums">{{ summary.sales.discount_label }}</span></div>
-                    <div v-if="summary.sales.tax_label" class="flex justify-between text-muted-foreground"><span>{{ $t('daily_summary.tax') }}</span><span class="tabular-nums">{{ summary.sales.tax_label }}</span></div>
-                    <div class="flex justify-between border-t pt-2"><span>{{ $t('daily_summary.invoice_total') }}</span><span class="tabular-nums">{{ summary.sales.total_label }}</span></div>
-                    <div v-if="summary.sales.unpaid_count" class="flex justify-between text-orange-700">
-                        <span>{{ $t('daily_summary.unpaid', { count: String(summary.sales.unpaid_count) }) }}</span><span class="tabular-nums">{{ summary.sales.unpaid_label }}</span>
+                    <div class="flex justify-between gap-3"><span>{{ $t('daily_summary.invoice_count') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.sales.count }}</span></div>
+                    <div class="flex justify-between gap-3"><span>{{ $t('daily_summary.sales_without_tax') }}</span><span class="shrink-0 whitespace-nowrap font-semibold tabular-nums">{{ summary.sales.sales_label }}</span></div>
+                    <div class="flex justify-between gap-3 text-muted-foreground"><span>{{ $t('daily_summary.discounts') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.sales.discount_label }}</span></div>
+                    <div v-if="summary.sales.tax_label" class="flex justify-between gap-3 text-muted-foreground"><span>{{ $t('daily_summary.tax') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.sales.tax_label }}</span></div>
+                    <div class="flex justify-between gap-3 border-t pt-2"><span>{{ $t('daily_summary.invoice_total') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.sales.total_label }}</span></div>
+                    <div v-if="summary.sales.unpaid_count" class="flex justify-between gap-3 text-orange-700">
+                        <span>{{ $t('daily_summary.unpaid', { count: String(summary.sales.unpaid_count) }) }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.sales.unpaid_label }}</span>
                     </div>
                     <ul v-if="summary.sales.invoices.length" class="mt-2 divide-y rounded-md border">
                         <li v-for="invoice in summary.sales.invoices" :key="invoice.id" class="flex items-center gap-2 px-3 py-2">
                             <Link :href="route('invoices.show', invoice.id)" class="min-w-0 flex-1 truncate font-medium text-primary">{{ invoice.number }}</Link>
                             <span class="hidden truncate text-muted-foreground sm:inline">{{ invoice.customer ?? $t('invoices.walk_in_customer') }}</span>
                             <Badge :tone="invoice.status === 'paid' ? 'success' : 'warning'">{{ invoice.status_label }}</Badge>
-                            <span class="tabular-nums">{{ invoice.total_label }}</span>
+                            <span class="shrink-0 whitespace-nowrap tabular-nums">{{ invoice.total_label }}</span>
                         </li>
                     </ul>
                 </CardContent>
@@ -77,12 +77,12 @@ function go(date: string): void {
                 <CardHeader><CardTitle>{{ $t('daily_summary.received') }}</CardTitle></CardHeader>
                 <CardContent class="grid gap-2 text-sm">
                     <p v-if="!summary.received.methods.length" class="text-muted-foreground">{{ $t('daily_summary.nothing') }}</p>
-                    <div v-for="method in summary.received.methods" :key="method.name" class="flex justify-between gap-2">
+                    <div v-for="method in summary.received.methods" :key="method.name" class="flex justify-between gap-3">
                         <span>{{ method.name }} <span class="text-muted-foreground">· {{ $t('daily_summary.times', { count: String(method.count) }) }}</span></span>
-                        <span class="tabular-nums">{{ method.amount_label }}</span>
+                        <span class="shrink-0 whitespace-nowrap tabular-nums">{{ method.amount_label }}</span>
                     </div>
-                    <div class="flex justify-between border-t pt-2 font-semibold"><span>{{ $t('daily_summary.received_total') }}</span><span class="tabular-nums">{{ summary.received.total_label }}</span></div>
-                    <div class="flex justify-between text-muted-foreground"><span>{{ $t('daily_summary.card_fees') }}</span><span class="tabular-nums">{{ summary.received.surcharge_label }}</span></div>
+                    <div class="flex justify-between gap-3 border-t pt-2 font-semibold"><span>{{ $t('daily_summary.received_total') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.received.total_label }}</span></div>
+                    <div class="flex justify-between gap-3 text-muted-foreground"><span>{{ $t('daily_summary.card_fees') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.received.surcharge_label }}</span></div>
                 </CardContent>
             </Card>
 
@@ -91,7 +91,18 @@ function go(date: string): void {
                     <CardTitle>{{ $t('daily_summary.cash') }}</CardTitle>
                     <p class="text-sm text-muted-foreground">{{ $t('daily_summary.cash_hint') }}</p>
                 </CardHeader>
-                <CardContent class="overflow-x-auto">
+                <CardContent>
+                    <!-- Phone: one block per account; wider screens: the table. -->
+                    <ul class="grid gap-3 text-sm sm:hidden">
+                        <li v-for="account in summary.cash" :key="account.name" class="grid gap-1 rounded-md border p-3">
+                            <p class="font-medium">{{ account.name }}</p>
+                            <p class="flex justify-between gap-3 text-muted-foreground"><span>{{ $t('daily_summary.opening') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ account.opening_label }}</span></p>
+                            <p class="flex justify-between gap-3"><span>{{ $t('daily_summary.money_in') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums text-green-700">{{ account.in_label }}</span></p>
+                            <p class="flex justify-between gap-3"><span>{{ $t('daily_summary.money_out') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums text-red-700">{{ account.out_label }}</span></p>
+                            <p class="flex justify-between gap-3 border-t pt-1 font-semibold"><span>{{ $t('daily_summary.closing') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ account.closing_label }}</span></p>
+                        </li>
+                    </ul>
+                    <div class="hidden overflow-x-auto sm:block">
                     <table class="w-full min-w-[34rem] text-sm">
                         <thead class="text-left text-muted-foreground">
                             <tr>
@@ -112,6 +123,7 @@ function go(date: string): void {
                             </tr>
                         </tbody>
                     </table>
+                    </div>
                 </CardContent>
             </Card>
 
@@ -122,11 +134,11 @@ function go(date: string): void {
                 </CardHeader>
                 <CardContent class="grid gap-2 text-sm">
                     <p v-if="!summary.expenses.items.length" class="text-muted-foreground">{{ $t('daily_summary.nothing') }}</p>
-                    <div v-for="(expense, index) in summary.expenses.items" :key="index" class="flex justify-between gap-2">
+                    <div v-for="(expense, index) in summary.expenses.items" :key="index" class="flex justify-between gap-3">
                         <span class="min-w-0">{{ expense.description }} <span class="text-muted-foreground">· {{ expense.category }} · {{ expense.account }}</span></span>
-                        <span class="tabular-nums">{{ expense.amount_label }}</span>
+                        <span class="shrink-0 whitespace-nowrap tabular-nums">{{ expense.amount_label }}</span>
                     </div>
-                    <div class="flex justify-between border-t pt-2 font-semibold"><span>{{ $t('daily_summary.total') }}</span><span class="tabular-nums">{{ summary.expenses.total_label }}</span></div>
+                    <div class="flex justify-between gap-3 border-t pt-2 font-semibold"><span>{{ $t('daily_summary.total') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.expenses.total_label }}</span></div>
                 </CardContent>
             </Card>
 
@@ -134,11 +146,11 @@ function go(date: string): void {
                 <CardHeader><CardTitle>{{ $t('daily_summary.supplier_payments') }}</CardTitle></CardHeader>
                 <CardContent class="grid gap-2 text-sm">
                     <p v-if="!summary.supplier_payments.items.length" class="text-muted-foreground">{{ $t('daily_summary.nothing') }}</p>
-                    <div v-for="(payment, index) in summary.supplier_payments.items" :key="index" class="flex justify-between gap-2">
+                    <div v-for="(payment, index) in summary.supplier_payments.items" :key="index" class="flex justify-between gap-3">
                         <span class="min-w-0">{{ payment.supplier }} <span class="text-muted-foreground">· {{ payment.purchase }} · {{ payment.account }}</span></span>
-                        <span class="tabular-nums">{{ payment.amount_label }}</span>
+                        <span class="shrink-0 whitespace-nowrap tabular-nums">{{ payment.amount_label }}</span>
                     </div>
-                    <div class="flex justify-between border-t pt-2 font-semibold"><span>{{ $t('daily_summary.total') }}</span><span class="tabular-nums">{{ summary.supplier_payments.total_label }}</span></div>
+                    <div class="flex justify-between gap-3 border-t pt-2 font-semibold"><span>{{ $t('daily_summary.total') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.supplier_payments.total_label }}</span></div>
                 </CardContent>
             </Card>
 
@@ -146,9 +158,9 @@ function go(date: string): void {
                 <CardHeader><CardTitle>{{ $t('daily_summary.transfers') }}</CardTitle></CardHeader>
                 <CardContent class="grid gap-2 text-sm">
                     <p v-if="!summary.transfers.length" class="text-muted-foreground">{{ $t('daily_summary.nothing') }}</p>
-                    <div v-for="(transfer, index) in summary.transfers" :key="index" class="flex justify-between gap-2">
+                    <div v-for="(transfer, index) in summary.transfers" :key="index" class="flex justify-between gap-3">
                         <span>{{ transfer.from }} → {{ transfer.to }}</span>
-                        <span class="tabular-nums">{{ transfer.amount_label }}</span>
+                        <span class="shrink-0 whitespace-nowrap tabular-nums">{{ transfer.amount_label }}</span>
                     </div>
                 </CardContent>
             </Card>
@@ -156,20 +168,20 @@ function go(date: string): void {
             <Card>
                 <CardHeader><CardTitle>{{ $t('daily_summary.workshop') }}</CardTitle></CardHeader>
                 <CardContent class="grid gap-2 text-sm">
-                    <div class="flex justify-between"><span>{{ $t('daily_summary.checked_in') }}</span><span class="tabular-nums">{{ summary.workshop.checked_in }}</span></div>
-                    <div class="flex justify-between"><span>{{ $t('daily_summary.completed') }}</span><span class="tabular-nums">{{ summary.workshop.completed }}</span></div>
+                    <div class="flex justify-between gap-3"><span>{{ $t('daily_summary.checked_in') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.workshop.checked_in }}</span></div>
+                    <div class="flex justify-between gap-3"><span>{{ $t('daily_summary.completed') }}</span><span class="shrink-0 whitespace-nowrap tabular-nums">{{ summary.workshop.completed }}</span></div>
                 </CardContent>
             </Card>
 
             <Card v-if="summary.cancellations.length" class="border-orange-300 lg:col-span-2">
                 <CardHeader><CardTitle>{{ $t('daily_summary.cancellations') }}</CardTitle></CardHeader>
                 <CardContent class="grid gap-2 text-sm">
-                    <div v-for="(item, index) in summary.cancellations" :key="index" class="flex justify-between gap-2">
+                    <div v-for="(item, index) in summary.cancellations" :key="index" class="flex justify-between gap-3">
                         <span class="min-w-0">
                             <span class="font-medium">{{ $t(`daily_summary.cancelled_${item.kind}`) }} {{ item.number }}</span>
                             <span v-if="item.reason" class="text-muted-foreground"> · {{ item.reason }}</span>
                         </span>
-                        <span class="tabular-nums">{{ item.amount_label }}</span>
+                        <span class="shrink-0 whitespace-nowrap tabular-nums">{{ item.amount_label }}</span>
                     </div>
                 </CardContent>
             </Card>

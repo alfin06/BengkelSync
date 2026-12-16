@@ -19,7 +19,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $tenant_id
  * @property int $branch_id
- * @property string $number e.g. KLM/WO/2026/00001
+ * @property string $number e.g. JKT1/WO/2026/00001
  * @property int $vehicle_id
  * @property int $customer_id
  * @property WorkOrderStatus $status

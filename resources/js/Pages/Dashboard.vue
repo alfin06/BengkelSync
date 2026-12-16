@@ -6,6 +6,7 @@ import SalesChart from '@/Components/Dashboard/SalesChart.vue';
 import { Button } from '@/Components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/ui/card';
 import EmptyState from '@/Components/ui/EmptyState.vue';
+import Amount from '@/Components/ui/Amount.vue';
 import { Input } from '@/Components/ui/input';
 import PageHeader from '@/Components/ui/PageHeader.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
@@ -79,7 +80,7 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
         <div class="grid gap-6">
             <!-- Money: Finance, Branch Manager, Owner -->
             <section v-if="financials" class="grid gap-4" :aria-label="$t('dashboard.money')">
-                <div class="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                <div class="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1 sm:w-fit sm:min-w-[28rem]" role="group" :aria-label="$t('dashboard.money')">
                     <button
                         v-for="period in periods"
                         :key="period"
@@ -87,8 +88,10 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
                         :aria-pressed="filters.period === period || (period === 'custom' && customOpen)"
                         :class="
                             cn(
-                                'inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium',
-                                filters.period === period || (period === 'custom' && customOpen) ? 'border-primary bg-primary text-primary-foreground' : 'bg-background hover:bg-muted',
+                                'inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-md px-1 text-center text-[13px] font-medium transition-colors sm:px-2 sm:text-sm',
+                                filters.period === period || (period === 'custom' && customOpen)
+                                    ? 'bg-background text-foreground shadow-sm'
+                                    : 'text-muted-foreground hover:text-foreground',
                             )
                         "
                         @click="choose(period)"
@@ -105,32 +108,32 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
                     {{ filters.from === filters.to ? formatDate(filters.from) : `${formatDate(filters.from)} – ${formatDate(filters.to)}` }}
                 </p>
 
-                <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    <Card>
-                        <CardContent class="pt-4 sm:pt-6">
+                <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                    <Card class="min-w-0">
+                        <CardContent class="amount-box pt-4 sm:pt-6">
                             <p class="text-sm text-muted-foreground">{{ $t('dashboard.sales') }}</p>
-                            <p class="whitespace-nowrap text-lg font-semibold tabular-nums xl:text-2xl">{{ financials.sales_label }}</p>
+                            <Amount :label="financials.sales_label" />
                             <p class="text-xs text-muted-foreground">{{ $tChoice('dashboard.invoices_count', financials.invoice_count, { count: String(financials.invoice_count) }) }}</p>
                         </CardContent>
                     </Card>
-                    <Card>
-                        <CardContent class="pt-4 sm:pt-6">
+                    <Card class="min-w-0">
+                        <CardContent class="amount-box pt-4 sm:pt-6">
                             <p class="text-sm text-muted-foreground">{{ $t('dashboard.received') }}</p>
-                            <p class="whitespace-nowrap text-lg font-semibold tabular-nums text-green-700 xl:text-2xl">{{ financials.received_label }}</p>
+                            <Amount :label="financials.received_label" class="text-green-700" />
                             <p class="text-xs text-muted-foreground">{{ $t('dashboard.card_fees', { amount: financials.surcharge_label }) }}</p>
                         </CardContent>
                     </Card>
-                    <Card>
-                        <CardContent class="pt-4 sm:pt-6">
+                    <Card class="min-w-0">
+                        <CardContent class="amount-box pt-4 sm:pt-6">
                             <p class="text-sm text-muted-foreground">{{ $t('dashboard.expenses') }}</p>
-                            <p class="whitespace-nowrap text-lg font-semibold tabular-nums xl:text-2xl">{{ financials.expenses_label }}</p>
+                            <Amount :label="financials.expenses_label" />
                             <p v-if="!financials.expenses_include_restricted" class="text-xs text-muted-foreground">{{ $t('dashboard.expenses_without_restricted') }}</p>
                         </CardContent>
                     </Card>
-                    <Card v-if="financials.profit" class="border-primary/40">
-                        <CardContent class="pt-4 sm:pt-6">
+                    <Card v-if="financials.profit" class="min-w-0 border-primary/40">
+                        <CardContent class="amount-box pt-4 sm:pt-6">
                             <p class="flex items-center gap-1 text-sm text-muted-foreground"><Lock class="size-3.5" aria-hidden="true" /> {{ $t('dashboard.profit') }}</p>
-                            <p :class="cn('whitespace-nowrap text-lg font-semibold tabular-nums xl:text-2xl', financials.profit.profit < 0 && 'text-destructive')">{{ financials.profit.profit_label }}</p>
+                            <Amount :label="financials.profit.profit_label" :class="financials.profit.profit < 0 && 'text-destructive'" />
                             <p class="text-xs text-muted-foreground">{{ $t('dashboard.profit_breakdown', { parts: financials.profit.parts_cost_label, expenses: financials.profit.expenses_label }) }}</p>
                         </CardContent>
                     </Card>
@@ -159,10 +162,10 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
                         <ul class="divide-y border-t">
                             <li v-for="job in workshop.due_today" :key="job.id">
                                 <Link :href="route('work-orders.show', job.id)" class="flex items-center gap-3 px-4 py-3 text-sm hover:bg-muted/50 sm:px-6">
-                                    <span class="w-12 tabular-nums text-muted-foreground">{{ job.time }}</span>
-                                    <span class="flex-1 font-medium">{{ job.plate_number }}</span>
-                                    <span class="text-muted-foreground">{{ job.status_label }}</span>
-                                    <ChevronRight class="size-4 text-muted-foreground" aria-hidden="true" />
+                                    <span class="w-12 shrink-0 tabular-nums text-muted-foreground">{{ job.time }}</span>
+                                    <span class="min-w-0 flex-1 truncate font-medium">{{ job.plate_number }}</span>
+                                    <span class="shrink-0 text-muted-foreground">{{ job.status_label }}</span>
+                                    <ChevronRight class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                                 </Link>
                             </li>
                         </ul>
@@ -171,12 +174,12 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
             </section>
 
             <!-- Needs attention -->
-            <section v-if="lowStock || receivables || supplierDue" class="grid gap-3 md:grid-cols-3" :aria-label="$t('dashboard.attention')">
-                <Card v-if="receivables">
-                    <CardContent class="pt-4 sm:pt-6">
+            <section v-if="lowStock || receivables || supplierDue" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" :aria-label="$t('dashboard.attention')">
+                <Card v-if="receivables" class="min-w-0">
+                    <CardContent class="amount-box pt-4 sm:pt-6">
                         <Link :href="route('customer-debts.index')" class="block hover:underline">
                             <p class="text-sm text-muted-foreground">{{ $t('dashboard.receivables') }}</p>
-                            <p class="whitespace-nowrap text-xl font-semibold tabular-nums">{{ receivables.total_label }}</p>
+                            <Amount :label="receivables.total_label" />
                         </Link>
                         <p class="text-xs text-muted-foreground">{{ $tChoice('dashboard.invoices_count', receivables.count, { count: String(receivables.count) }) }}</p>
                         <p v-if="receivables.overdue_count" class="mt-1 flex items-center gap-1 text-sm font-medium text-destructive">
@@ -184,25 +187,25 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
                         </p>
                     </CardContent>
                 </Card>
-                <Card v-if="supplierDue">
-                    <CardContent class="pt-4 sm:pt-6">
+                <Card v-if="supplierDue" class="min-w-0">
+                    <CardContent class="amount-box pt-4 sm:pt-6">
                         <Link :href="route('supplier-debts.index')" class="block hover:underline">
                             <p class="text-sm text-muted-foreground">{{ $t('dashboard.supplier_due') }}</p>
-                            <p class="whitespace-nowrap text-xl font-semibold tabular-nums">{{ supplierDue.total_label }}</p>
+                            <Amount :label="supplierDue.total_label" />
                         </Link>
                         <p class="text-xs text-muted-foreground">{{ $tChoice('dashboard.bills_count', supplierDue.count, { count: String(supplierDue.count) }) }}</p>
                     </CardContent>
                 </Card>
-                <Card v-if="lowStock">
+                <Card v-if="lowStock" class="min-w-0">
                     <CardContent class="pt-4 sm:pt-6">
                         <Link :href="route('parts.index', { status: 'low' })" class="block hover:underline">
                             <p class="text-sm text-muted-foreground">{{ $t('dashboard.low_stock') }}</p>
                             <p :class="cn('text-xl font-semibold tabular-nums', lowStock.count > 0 && 'text-amber-700')">{{ lowStock.count }}</p>
                         </Link>
-                        <ul v-if="lowStock.items.length" class="mt-1 grid gap-0.5 text-sm">
+                        <ul v-if="lowStock.items.length" class="mt-1 grid grid-cols-1 gap-0.5 text-sm">
                             <li v-for="item in lowStock.items" :key="item.part_id" class="flex justify-between gap-2">
-                                <span class="truncate">{{ item.name }}</span>
-                                <span :class="cn('whitespace-nowrap tabular-nums', item.empty ? 'font-medium text-destructive' : 'text-muted-foreground')">{{ item.qty_label }}</span>
+                                <span class="min-w-0 truncate">{{ item.name }}</span>
+                                <span :class="cn('shrink-0 whitespace-nowrap tabular-nums', item.empty ? 'font-medium text-destructive' : 'text-muted-foreground')">{{ item.qty_label }}</span>
                             </li>
                         </ul>
                     </CardContent>
@@ -213,51 +216,51 @@ const tone = { queued: 'border-blue-200 bg-blue-50', in_progress: 'border-amber-
             <section v-if="cash && cash.length" class="grid gap-3" :aria-label="$t('dashboard.cash')">
                 <h2 class="font-semibold">{{ $t('dashboard.cash') }}</h2>
                 <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    <Link v-for="account in cash" :key="account.id" :href="route('cash.show', account.id)" class="rounded-lg border bg-card p-4 hover:shadow-sm">
+                    <Link v-for="account in cash" :key="account.id" :href="route('cash.show', account.id)" class="amount-box rounded-lg border bg-card p-4 hover:shadow-sm">
                         <p class="truncate text-sm text-muted-foreground">{{ account.name }}</p>
-                        <p :class="cn('text-lg font-semibold tabular-nums', account.balance < 0 && 'text-destructive')">{{ account.balance_label }}</p>
+                        <Amount :label="account.balance_label" :class="account.balance < 0 && 'text-destructive'" />
                     </Link>
                 </div>
             </section>
 
             <!-- Trends -->
             <section v-if="financials" class="grid gap-4 lg:grid-cols-3">
-                <Card class="lg:col-span-3">
+                <Card class="min-w-0 lg:col-span-3">
                     <CardHeader class="pb-2"><CardTitle class="text-base">{{ $t('dashboard.sales_12_months') }}</CardTitle></CardHeader>
                     <CardContent><SalesChart :months="financials.monthly" :label="$t('dashboard.sales')" /></CardContent>
                 </Card>
-                <Card>
+                <Card class="min-w-0">
                     <CardHeader class="pb-2"><CardTitle class="text-base">{{ $t('dashboard.top_services') }}</CardTitle></CardHeader>
                     <CardContent>
                         <p v-if="!financials.top.services.length" class="text-sm text-muted-foreground">{{ $t('dashboard.none_yet') }}</p>
-                        <ol class="grid gap-1 text-sm">
+                        <ol class="grid grid-cols-1 gap-1 text-sm">
                             <li v-for="item in financials.top.services" :key="item.name" class="flex justify-between gap-2">
-                                <span class="truncate">{{ item.name }} <span class="text-muted-foreground">×{{ item.count }}</span></span>
-                                <span class="tabular-nums">{{ item.revenue_label }}</span>
+                                <span class="min-w-0 truncate" :title="item.name">{{ item.name }} <span class="text-muted-foreground">×{{ item.count }}</span></span>
+                                <span class="shrink-0 whitespace-nowrap tabular-nums">{{ item.revenue_label }}</span>
                             </li>
                         </ol>
                     </CardContent>
                 </Card>
-                <Card>
+                <Card class="min-w-0">
                     <CardHeader class="pb-2"><CardTitle class="text-base">{{ $t('dashboard.top_parts') }}</CardTitle></CardHeader>
                     <CardContent>
                         <p v-if="!financials.top.parts.length" class="text-sm text-muted-foreground">{{ $t('dashboard.none_yet') }}</p>
-                        <ol class="grid gap-1 text-sm">
+                        <ol class="grid grid-cols-1 gap-1 text-sm">
                             <li v-for="item in financials.top.parts" :key="item.name" class="flex justify-between gap-2">
-                                <span class="truncate">{{ item.name }} <span class="text-muted-foreground">{{ item.qty_label }}</span></span>
-                                <span class="tabular-nums">{{ item.revenue_label }}</span>
+                                <span class="min-w-0 truncate" :title="item.name">{{ item.name }} <span class="text-muted-foreground">{{ item.qty_label }}</span></span>
+                                <span class="shrink-0 whitespace-nowrap tabular-nums">{{ item.revenue_label }}</span>
                             </li>
                         </ol>
                     </CardContent>
                 </Card>
-                <Card>
+                <Card class="min-w-0">
                     <CardHeader class="pb-2"><CardTitle class="text-base">{{ $t('dashboard.mechanics') }}</CardTitle></CardHeader>
                     <CardContent>
                         <p v-if="!financials.mechanics.length" class="text-sm text-muted-foreground">{{ $t('dashboard.none_yet') }}</p>
-                        <ol class="grid gap-1 text-sm">
+                        <ol class="grid grid-cols-1 gap-1 text-sm">
                             <li v-for="mechanic in financials.mechanics" :key="mechanic.name" class="flex justify-between gap-2">
-                                <span class="truncate">{{ mechanic.name }}</span>
-                                <span class="tabular-nums">{{ $tChoice('dashboard.jobs', mechanic.jobs, { count: String(mechanic.jobs) }) }}</span>
+                                <span class="min-w-0 truncate">{{ mechanic.name }}</span>
+                                <span class="shrink-0 whitespace-nowrap tabular-nums">{{ $tChoice('dashboard.jobs', mechanic.jobs, { count: String(mechanic.jobs) }) }}</span>
                             </li>
                         </ol>
                     </CardContent>

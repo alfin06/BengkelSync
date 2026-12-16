@@ -13,7 +13,7 @@ function validCustomer(array $overrides = []): array
         'whatsapp_same_as_phone' => true,
         'whatsapp' => null,
         'email' => null,
-        'address' => 'Jl. Pemuda 1, Semarang',
+        'address' => 'Jl. Pemuda 1, Jakarta',
         'npwp' => null,
         'notes' => null,
         ...$overrides,
